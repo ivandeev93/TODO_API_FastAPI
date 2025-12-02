@@ -14,20 +14,20 @@ class Priority(IntEnum):
     HIGH = 1
 
 class TodoBase(BaseModel):
-    todo_name: str = Field(..., min_length=3, max_length=512, description='Name of the todo')
-    todo_description: str = Field(..., description='Description of the todo')
-    priority: Priority = Field(default=Priority.LOW, description='Priority of the todo')
+    todo_name: str = Field(..., min_length=3, max_length=512, description='Название задачи')
+    todo_description: str = Field(..., description='Описание задачи')
+    priority: Priority = Field(default=Priority.LOW, description='Приоритет задачи')
 
 class TodoCreate(TodoBase):
     pass
 
 class Todo(TodoBase):
-    todo_id: int = Field(..., description='Unique identifier of the todo')
+    todo_id: int = Field(..., description='Уникальный идентификатор задачи')
 
 class TodoUpdate(BaseModel):
-    todo_name: Optional[str] = Field(None, min_length=3, max_length=512, description='Name of the todo')
-    todo_description: Optional[str] = Field(None, description='Description of the todo')
-    priority: Optional[Priority] = Field(None, description='Priority of the todo')
+    todo_name: Optional[str] = Field(None, min_length=3, max_length=512, description='Название задачи')
+    todo_description: Optional[str] = Field(None, description='Описание задачи')
+    priority: Optional[Priority] = Field(None, description='Приоритет задачи')
 
 
 
@@ -35,11 +35,11 @@ class TodoUpdate(BaseModel):
 
 
 all_todos = [
-    Todo(todo_id=1, todo_name='Clean house', todo_description='Cleaning the house thoroughly', priority=Priority.HIGH),
-    Todo(todo_id=2, todo_name='Sports', todo_description='Going to the gym for workout', priority=Priority.MEDIUM),
-    Todo(todo_id=3, todo_name='Read', todo_description='Read chapter 5 of the book', priority=Priority.LOW),
-    Todo(todo_id=4, todo_name='Work', todo_description='Complete project documentation', priority=Priority.MEDIUM),
-    Todo(todo_id=5, todo_name='Study', todo_description='Prepare for upcoming exam', priority=Priority.LOW),
+    Todo(todo_id=1, todo_name='Уборка дома', todo_description='Тщательно убраться в доме', priority=Priority.HIGH),
+    Todo(todo_id=2, todo_name='Спорт', todo_description='Сходить в зал для физкультуры', priority=Priority.MEDIUM),
+    Todo(todo_id=3, todo_name='Чтение', todo_description='Прочитать 5 главу книги', priority=Priority.LOW),
+    Todo(todo_id=4, todo_name='Работа', todo_description='Закончить проектную документацию', priority=Priority.MEDIUM),
+    Todo(todo_id=5, todo_name='Учеба', todo_description='Подготовка к экзаменам', priority=Priority.LOW),
 
 ]
 
@@ -50,7 +50,7 @@ def get_todo(todo_id: int):
         if todo.todo_id == todo_id:
             return todo
 
-    return HTTPException(status_code=404, detail='Todo not found')
+    return HTTPException(status_code=404, detail='Задача не найдена')
 
 
 @api.get('/todos', response_model=List[Todo])
@@ -87,7 +87,7 @@ def update_todo(todo_id: int, updated_todo: TodoUpdate):
                 todo.priority = updated_todo.priority
             return todo
 
-    return HTTPException(status_code=404, detail='Todo not found')
+    return HTTPException(status_code=404, detail='Задача не найдена')
 
 
 @api.delete('/todos/{todo_id}', response_model=Todo)
@@ -97,4 +97,4 @@ def delete_todo(todo_id: int):
             deleted_todo = all_todos.pop(index)
             return deleted_todo
 
-    return HTTPException(status_code=404, detail='Todo not found')
+    return HTTPException(status_code=404, detail='Задача не найдена')
